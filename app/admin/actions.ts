@@ -39,7 +39,7 @@ export async function enregistrerCabinet(_: Etat, form: FormData): Promise<Etat>
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("cabinet").update({ ...saisie.data, updated_at: new Date().toISOString() }).eq("id", 1).select("id");
-  return error || !data?.length ? REFUS : publier("C'est enregistré. Le site est à jour.");
+  return error || !data?.length ? REFUS : publier("C'est enregistré. Le site se met à jour en quelques secondes.");
 }
 
 export async function enregistrerQuestion(_: Etat, form: FormData): Promise<Etat> {

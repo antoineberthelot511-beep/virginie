@@ -1,6 +1,6 @@
 # Site de Virginie Porte
 
-Psychologue clinicienne et sexologue à Dormans. Next.js 16, Tailwind 4, Supabase, Vercel.
+Psychologue clinicienne et sexologue à Dormans. Next.js 16, Tailwind 4, Supabase, Cloudflare Workers.
 
 ## Démarrer
 ```bash
@@ -17,6 +17,31 @@ Sans Supabase, le site s'affiche avec le contenu par défaut de `lib/contenu.ts`
 4. SQL Editor : coller `supabase/002_ajouter_admin.sql` avec le bon e-mail, puis Run.
 5. Couper les inscriptions publiques dans les réglages Authentication.
 6. Renseigner `.env.local`, relancer, se connecter sur `/admin`.
+
+## Déployer sur Cloudflare Workers
+Offre gratuite, avec `@opennextjs/cloudflare`. À faire une seule fois :
+```bash
+npx wrangler login
+npx wrangler kv namespace create NEXT_INC_CACHE_KV
+npx wrangler d1 create virginie-porte-cache
+```
+Reporter les deux identifiants affichés dans `wrangler.jsonc`, à la place de `ID_KV_A_REMPLACER` et `ID_D1_A_REMPLACER`. Ce ne sont pas des secrets.
+
+```bash
+npm run preview   # le site dans le moteur de Cloudflare, en local
+npm run deploy    # mise en ligne
+```
+Les variables `NEXT_PUBLIC_*` sont figées au moment du build : elles viennent de `.env.local`, ou des variables de build si Cloudflare construit le site depuis GitHub. Les changer demande un nouveau déploiement.
+
+### Cache
+- Les pages publiques sont servies depuis KV, sans lancer Next.js.
+- Une modification dans `/admin` marque toutes les pages comme périmées. La première visite reçoit encore l'ancienne version et déclenche la nouvelle, prête en quelques secondes.
+- Les pages se régénèrent aussi au plus une fois par heure.
+
+### Limites à connaître
+- L'offre gratuite accorde 10 ms de processeur par requête. Les pages en cache visent cette limite. `/admin` et la régénération des pages la dépassent au démarrage à froid : si des erreurs 1102 apparaissent, il faut l'offre payante de Workers.
+- `proxy.ts` tourne sur le runtime Node.js, que l'adaptateur classe comme expérimental. Retester la connexion à `/admin` avec `npm run preview` avant chaque mise à jour de Next.js ou de l'adaptateur.
+- Les photos sont servies telles quelles, sans redimensionnement.
 
 ## Où modifier quoi
 | Quoi | Où |
@@ -37,5 +62,6 @@ Sans Supabase, le site s'affiche avec le contenu par défaut de `lib/contenu.ts`
 - [ ] Portrait et photo du cabinet
 - [ ] Textes et FAQ relus et validés par Virginie
 - [ ] Adresse de l'hébergeur vérifiée dans `config/site.config.ts`
-- [ ] `NEXT_PUBLIC_SITE_URL` avec le vrai domaine sur Vercel
+- [ ] `NEXT_PUBLIC_SITE_URL` avec le vrai domaine dans `.env.local`, avant `npm run deploy`
+- [ ] Cloudflare : Web Analytics et Bot Fight Mode désactivés (la page Confidentialité annonce ni statistiques ni cookie)
 - [ ] `enLigne: true` dans `config/site.config.ts` (sinon Google n'indexe pas)

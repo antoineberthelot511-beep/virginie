@@ -30,7 +30,7 @@ export const siteConfig = {
     rpps: null as string | null,
     siret: null as string | null,
     email: null as string | null,
-    hebergeur: "Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA",
+    hebergeur: "Cloudflare Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis, téléphone : +1 650 319 8930",
   },
 } as const;
 
