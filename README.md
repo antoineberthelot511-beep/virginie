@@ -31,7 +31,7 @@ Puis reporter les deux nouveaux identifiants dans `wrangler.jsonc`. Ce ne sont p
 npm run preview   # le site dans le moteur de Cloudflare, en local
 npm run deploy    # mise en ligne
 ```
-Les variables `NEXT_PUBLIC_*` sont figées au moment du build : elles viennent de `.env.local`, ou des variables de build si Cloudflare construit le site depuis GitHub. Les changer demande un nouveau déploiement.
+Cloudflare construit et déploie le site à chaque fusion dans `main`. Les variables `NEXT_PUBLIC_*` sont figées au moment du build et viennent de `.env.production`. Ce fichier est public : aucune clé secrète dedans. En local, `.env.local` passe avant lui, y compris pour `npm run deploy`.
 
 ### Cache
 - Les pages publiques sont servies depuis KV, sans lancer Next.js.
@@ -62,6 +62,6 @@ Les variables `NEXT_PUBLIC_*` sont figées au moment du build : elles viennent d
 - [ ] Portrait et photo du cabinet
 - [ ] Textes et FAQ relus et validés par Virginie
 - [ ] Adresse de l'hébergeur vérifiée dans `config/site.config.ts`
-- [ ] `NEXT_PUBLIC_SITE_URL` avec le vrai domaine dans `.env.local`, avant `npm run deploy`
+- [ ] `NEXT_PUBLIC_SITE_URL` avec le vrai domaine dans `.env.production`
 - [ ] Cloudflare : Web Analytics et Bot Fight Mode désactivés (la page Confidentialité annonce ni statistiques ni cookie)
 - [ ] `enLigne: true` dans `config/site.config.ts` (sinon Google n'indexe pas)
