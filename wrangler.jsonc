@@ -1,12 +1,12 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "virginie-porte",
+  "name": "virginie",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  // Le nom doit rester identique à "name" ci-dessus.
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "virginie-porte" }],
+  // Le nom doit rester identique à "name" ci-dessus, et au nom du Worker dans Cloudflare.
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "virginie" }],
   // Identifiants du compte Cloudflare. Ce ne sont pas des secrets.
   "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "c318762a35774d6095633fd405434724" }],
   "d1_databases": [
