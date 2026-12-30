@@ -19,13 +19,13 @@ Sans Supabase, le site s'affiche avec le contenu par défaut de `lib/contenu.ts`
 6. Renseigner `.env.local`, relancer, se connecter sur `/admin`.
 
 ## Déployer sur Cloudflare Workers
-Offre gratuite, avec `@opennextjs/cloudflare`. À faire une seule fois :
+Offre gratuite, avec `@opennextjs/cloudflare`. Le stockage KV et la base D1 existent déjà, leurs identifiants sont dans `wrangler.jsonc`. Pour changer de compte Cloudflare, les recréer :
 ```bash
 npx wrangler login
 npx wrangler kv namespace create NEXT_INC_CACHE_KV
 npx wrangler d1 create virginie-porte-cache
 ```
-Reporter les deux identifiants affichés dans `wrangler.jsonc`, à la place de `ID_KV_A_REMPLACER` et `ID_D1_A_REMPLACER`. Ce ne sont pas des secrets.
+Puis reporter les deux nouveaux identifiants dans `wrangler.jsonc`. Ce ne sont pas des secrets.
 
 ```bash
 npm run preview   # le site dans le moteur de Cloudflare, en local
