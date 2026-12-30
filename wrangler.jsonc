@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "virginie-porte",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Le nom doit rester identique à "name" ci-dessus.
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "virginie-porte" }],
+  // Identifiants à remplacer avant le premier déploiement (voir README). Ce ne sont pas des secrets.
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "ID_KV_A_REMPLACER" }],
+  "d1_databases": [
+    { "binding": "NEXT_TAG_CACHE_D1", "database_name": "virginie-porte-cache", "database_id": "ID_D1_A_REMPLACER" }
+  ],
+  "durable_objects": { "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }]
+  // Pas de liaison "images" : /_next/image renvoie la photo d'origine, déjà compressée par l'admin.
+}
